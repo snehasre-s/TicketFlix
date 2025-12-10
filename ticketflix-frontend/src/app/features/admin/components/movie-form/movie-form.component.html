@@ -1,0 +1,96 @@
+<div class="movie-form">
+    <div class="form-header">
+        <h1>{{ isEditMode ? 'Edit Movie' : 'Add New Movie' }}</h1>
+    </div>
+
+    <div class="loading-spinner" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Loading movie details...</p>
+    </div>
+
+    <form [formGroup]="movieForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+        <div class="form-grid">
+            <div class="form-group full-width">
+                <label for="title">Title <span class="required">*</span></label>
+                <input type="text" id="title" formControlName="title" placeholder="Enter movie title"
+                    [class.error]="f['title'].invalid && f['title'].touched" />
+                <span class="error-message" *ngIf="f['title'].invalid && f['title'].touched">
+                    Title is required
+                </span>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="description">Description</label>
+                <textarea id="description" formControlName="description" rows="4"
+                    placeholder="Enter movie description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Duration (minutes) <span class="required">*</span></label>
+                <input type="number" id="duration" formControlName="duration" placeholder="e.g., 120"
+                    [class.error]="f['duration'].invalid && f['duration'].touched" />
+                <span class="error-message" *ngIf="f['duration'].invalid && f['duration'].touched">
+                    Duration is required and must be positive
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="genre">Genre</label>
+                <input type="text" id="genre" formControlName="genre" placeholder="e.g., Action, Drama" />
+            </div>
+
+            <div class="form-group">
+                <label for="language">Language</label>
+                <input type="text" id="language" formControlName="language" placeholder="e.g., English, Hindi" />
+            </div>
+
+            <div class="form-group">
+                <label for="releaseDate">Release Date</label>
+                <input type="date" id="releaseDate" formControlName="releaseDate" />
+            </div>
+
+            <div class="form-group">
+                <label for="rating">Rating (0-10)</label>
+                <input type="number" id="rating" formControlName="rating" step="0.1" min="0" max="10"
+                    placeholder="e.g., 8.5" [class.error]="f['rating'].invalid && f['rating'].touched" />
+                <span class="error-message" *ngIf="f['rating'].invalid && f['rating'].touched">
+                    Rating must be between 0 and 10
+                </span>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="posterUrl">Poster URL <span class="required">*</span></label>
+                <input type="url" id="posterUrl" formControlName="posterUrl"
+                    placeholder="https://example.com/poster.jpg"
+                    [class.error]="f['posterUrl'].invalid && f['posterUrl'].touched" />
+                <span class="error-message" *ngIf="f['posterUrl'].invalid && f['posterUrl'].touched">
+                    Poster URL is required
+                </span>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="trailerUrl">Trailer URL</label>
+                <input type="url" id="trailerUrl" formControlName="trailerUrl"
+                    placeholder="https://youtube.com/watch?v=..." />
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" formControlName="isActive" />
+                    <span>Active</span>
+                </label>
+                <small>Inactive movies won't be visible to users</small>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-cancel" (click)="cancel()" [disabled]="submitting">
+                Cancel
+            </button>
+            <button type="submit" class="btn-submit" [disabled]="submitting">
+                <span *ngIf="!submitting">{{ isEditMode ? 'Update Movie' : 'Create Movie' }}</span>
+                <span *ngIf="submitting">Saving...</span>
+            </button>
+        </div>
+    </form>
+</div>

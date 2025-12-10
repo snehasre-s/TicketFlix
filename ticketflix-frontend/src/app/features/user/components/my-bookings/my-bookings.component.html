@@ -1,0 +1,106 @@
+<app-navbar></app-navbar>
+
+<div class="my-bookings-container">
+  <div class="container">
+    <div class="page-header">
+      <h1>🎟️ My Bookings</h1>
+      <p>View and manage your movie bookings</p>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-custom"></div>
+      <p class="mt-3 text-muted">Loading your bookings...</p>
+    </div>
+
+    <!-- Bookings List -->
+    <div *ngIf="!isLoading && bookings.length > 0" class="bookings-list">
+      <div *ngFor="let booking of bookings" class="booking-card">
+        <div class="row">
+          <div class="col-md-3">
+            <img [src]="booking.moviePosterUrl || 'https://via.placeholder.com/300x450'" 
+                 [alt]="booking.movieTitle" 
+                 class="booking-poster">
+            <div class="booking-status" [class.confirmed]="booking.bookingStatus === 'CONFIRMED'" 
+                                       [class.cancelled]="booking.bookingStatus === 'CANCELLED'">
+              {{ booking.bookingStatus }}
+            </div>
+          </div>
+
+          <div class="col-md-9">
+            <div class="booking-header">
+              <div>
+                <h3 class="booking-movie-title">{{ booking.movieTitle }}</h3>
+                <div class="booking-number-display">
+                  Booking #{{ booking.bookingNumber }}
+                </div>
+              </div>
+              <div class="booking-amount">
+                ₹{{ booking.totalAmount }}
+              </div>
+            </div>
+
+            <div class="booking-info-grid">
+              <div class="booking-info-item">
+                <span class="info-icon">🎭</span>
+                <div>
+                  <div class="info-title">Theater</div>
+                  <div class="info-text">{{ booking.theaterName }}</div>
+                </div>
+              </div>
+
+              <div class="booking-info-item">
+                <span class="info-icon">📍</span>
+                <div>
+                  <div class="info-title">Location</div>
+                  <div class="info-text">{{ booking.theaterCity }}</div>
+                </div>
+              </div>
+
+              <div class="booking-info-item">
+                <span class="info-icon">📅</span>
+                <div>
+                  <div class="info-title">Date & Time</div>
+                  <div class="info-text">{{ booking.showDate | date: 'mediumDate' }}, {{ booking.showTime }}</div>
+                </div>
+              </div>
+
+              <div class="booking-info-item">
+                <span class="info-icon">🪑</span>
+                <div>
+                  <div class="info-title">Seats</div>
+                  <div class="info-text">{{ getSeatsString(booking) }}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-actions">
+              <button class="btn btn-view" (click)="viewDetails(booking)">
+                View Details
+              </button>
+              <button 
+                class="btn btn-cancel" 
+                *ngIf="booking.bookingStatus === 'CONFIRMED' && canCancel(booking)"
+                (click)="confirmCancel(booking)">
+                Cancel Booking
+              </button>
+              <button class="btn btn-download" (click)="downloadTicket(booking)">
+                📥 Download
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Bookings -->
+    <div *ngIf="!isLoading && bookings.length === 0" class="no-bookings">
+      <div class="no-bookings-icon">🎬</div>
+      <h3>No Bookings Yet</h3>
+      <p>You haven't booked any movie tickets yet.</p>
+      <button class="btn btn-primary" routerLink="/movies">
+        Browse Movies
+      </button>
+    </div>
+  </div>
+</div>

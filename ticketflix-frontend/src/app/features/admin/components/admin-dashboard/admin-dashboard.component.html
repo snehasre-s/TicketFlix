@@ -1,0 +1,47 @@
+<div class="admin-dashboard">
+  <div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+    <p>Manage your movies and shows</p>
+  </div>
+
+  <div class="stats-grid" *ngIf="!loading">
+    <div class="stat-card">
+      <div class="stat-icon">🎬</div>
+      <div class="stat-content">
+        <h3>{{ stats.totalMovies }}</h3>
+        <p>Total Movies</p>
+        <span class="stat-detail">{{ stats.activeMovies }} active</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🎭</div>
+      <div class="stat-content">
+        <h3>{{ stats.totalShows }}</h3>
+        <p>Total Shows</p>
+        <span class="stat-detail">{{ stats.activeShows }} active</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Loading dashboard...</p>
+  </div>
+
+  <div class="management-cards">
+    <div class="management-card" (click)="navigateToMovies()">
+      <div class="card-icon">🎥</div>
+      <h2>Movie Management</h2>
+      <p>Add, edit, and manage movies in your catalog</p>
+      <button class="btn-primary">Manage Movies</button>
+    </div>
+
+    <div class="management-card" (click)="navigateToShows()">
+      <div class="card-icon">📅</div>
+      <h2>Show Management</h2>
+      <p>Create and manage show timings for movies</p>
+      <button class="btn-primary">Manage Shows</button>
+    </div>
+  </div>
+</div>

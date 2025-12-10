@@ -1,0 +1,93 @@
+<app-navbar></app-navbar>
+
+<div class="booking-history-container">
+  <div class="container py-5">
+    <div class="page-header mb-4">
+      <h1 class="page-title">My Bookings</h1>
+      <p class="page-subtitle">View and manage your movie bookings</p>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-3">Loading your bookings...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="errorMessage && !isLoading" class="alert alert-danger">
+      {{ errorMessage }}
+      <button class="btn btn-sm btn-outline-danger ms-3" (click)="loadBookings()">Retry</button>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!isLoading && !errorMessage && bookings.length === 0" class="empty-state text-center py-5">
+      <div class="empty-icon mb-4">🎟️</div>
+      <h3>No Bookings Yet</h3>
+      <p class="text-muted mb-4">You haven't made any movie bookings yet.</p>
+      <a routerLink="/movies" class="btn btn-primary">Browse Movies</a>
+    </div>
+
+    <!-- Bookings List -->
+    <div *ngIf="!isLoading && bookings.length > 0" class="bookings-list">
+      <div *ngFor="let booking of bookings" class="booking-card mb-4">
+        <div class="row g-0">
+          <div class="col-md-3">
+            <div class="booking-status" [class.status-confirmed]="booking.bookingStatus === 'CONFIRMED'"
+                                        [class.status-cancelled]="booking.bookingStatus === 'CANCELLED'">
+              <span class="status-badge">{{ booking.bookingStatus }}</span>
+            </div>
+            <div class="booking-number">
+              <small class="text-muted">Booking #</small>
+              <div class="fw-bold">{{ booking.bookingNumber }}</div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="booking-details">
+              <h4 class="movie-title">{{ booking.movieTitle }}</h4>
+              <div class="booking-info">
+                <div class="info-item">
+                  <span class="info-icon">🏢</span>
+                  <span>{{ booking.theaterName }}, {{ booking.theaterCity }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-icon">📅</span>
+                  <span>{{ booking.showDate }} at {{ booking.showTime }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-icon">🎬</span>
+                  <span>{{ booking.screenName }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-icon">💺</span>
+                  <span>{{ getSeatsString(booking) }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-3">
+            <div class="booking-actions">
+              <div class="booking-amount mb-3">
+                <small class="text-muted">Total Amount</small>
+                <h4 class="text-primary">₹{{ booking.totalAmount }}</h4>
+              </div>
+              <div class="action-buttons">
+                <a [routerLink]="['/bookings/confirmation', booking.id]" class="btn btn-outline-primary btn-sm w-100 mb-2">
+                  View Details
+                </a>
+                <button *ngIf="booking.bookingStatus === 'CONFIRMED'" 
+                        (click)="cancelBooking(booking.id)" 
+                        class="btn btn-outline-danger btn-sm w-100">
+                  Cancel Booking
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

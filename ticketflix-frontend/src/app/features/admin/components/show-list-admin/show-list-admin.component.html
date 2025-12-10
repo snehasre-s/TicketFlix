@@ -1,0 +1,94 @@
+<div class="show-list-admin">
+    <div class="header">
+        <h1>Show Management</h1>
+        <button class="btn-add" (click)="addShow()">
+            <span class="icon">➕</span>
+            Add New Show
+        </button>
+    </div>
+
+    <div class="filters">
+        <div class="search-box">
+            <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()"
+                placeholder="Search by movie or theater..." class="search-input" />
+        </div>
+
+        <div class="filter-group">
+            <label>Movie:</label>
+            <select [(ngModel)]="filterMovieId" (ngModelChange)="onFilterChange()" class="filter-select">
+                <option value="all">All Movies</option>
+                <option *ngFor="let movie of movies" [value]="movie.id">{{ movie.title }}</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Status:</label>
+            <select [(ngModel)]="filterActive" (ngModelChange)="onFilterChange()" class="filter-select">
+                <option value="all">All Shows</option>
+                <option value="active">Active Only</option>
+                <option value="inactive">Inactive Only</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="loading-spinner" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Loading shows...</p>
+    </div>
+
+    <div class="shows-table" *ngIf="!loading">
+        <table>
+            <thead>
+                <tr>
+                    <th>Movie</th>
+                    <th>Theater</th>
+                    <th>Screen</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Price</th>
+                    <th>Available Seats</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let show of filteredShows">
+                    <td class="movie-info">
+                        <div class="movie-title">{{ show.movieTitle }}</div>
+                        <div class="movie-meta">{{ show.movieGenre }} • {{ show.movieLanguage }}</div>
+                    </td>
+                    <td>
+                        <div class="theater-name">{{ show.theaterName }}</div>
+                        <div class="theater-location">{{ show.theaterCity }}</div>
+                    </td>
+                    <td>{{ show.screenName }} ({{ show.screenType }})</td>
+                    <td>{{ show.showDate | date: 'MMM d, y' }}</td>
+                    <td>{{ show.formattedShowTime }}</td>
+                    <td class="price">₹{{ show.basePrice }}</td>
+                    <td>
+                        <span class="seats" [class.low]="show.availableSeats < 20">
+                            {{ show.availableSeats }} / {{ show.totalSeats }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge" [class.active]="show.isActive" [class.inactive]="!show.isActive">
+                            {{ show.isActive ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+                    <td class="actions">
+                        <button class="btn-edit" (click)="editShow(show.id)" title="Edit">
+                            ✏️
+                        </button>
+                        <button class="btn-delete" (click)="deleteShow(show)" title="Delete">
+                            🗑️
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="no-results" *ngIf="filteredShows.length === 0">
+            <p>No shows found matching your criteria.</p>
+        </div>
+    </div>
+</div>

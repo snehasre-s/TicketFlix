@@ -1,0 +1,85 @@
+<div class="movie-list-admin">
+    <div class="header">
+        <h1>Movie Management</h1>
+        <button class="btn-add" (click)="addMovie()">
+            <span class="icon">➕</span>
+            Add New Movie
+        </button>
+    </div>
+
+    <div class="filters">
+        <div class="search-box">
+            <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()"
+                placeholder="Search by title or genre..." class="search-input" />
+        </div>
+
+        <div class="filter-group">
+            <label>Status:</label>
+            <select [(ngModel)]="filterActive" (ngModelChange)="onFilterChange()" class="filter-select">
+                <option value="all">All Movies</option>
+                <option value="active">Active Only</option>
+                <option value="inactive">Inactive Only</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="loading-spinner" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Loading movies...</p>
+    </div>
+
+    <div class="movies-table" *ngIf="!loading">
+        <table>
+            <thead>
+                <tr>
+                    <th>Poster</th>
+                    <th>Title</th>
+                    <th>Genre</th>
+                    <th>Language</th>
+                    <th>Duration</th>
+                    <th>Release Date</th>
+                    <th>Rating</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let movie of filteredMovies">
+                    <td>
+                        <img [src]="movie.posterUrl || 'https://via.placeholder.com/100x150/6366f1/ffffff?text=No+Poster'"
+                            [alt]="movie.title" class="movie-poster" (error)="onImageError($event)" />
+                    </td>
+                    <td class="movie-title">{{ movie.title }}</td>
+                    <td>{{ movie.genre }}</td>
+                    <td>{{ movie.language }}</td>
+                    <td>{{ movie.formattedDuration }}</td>
+                    <td>{{ movie.releaseDate | date: 'MMM d, y' }}</td>
+                    <td>
+                        <span class="rating">⭐ {{ movie.rating || 'N/A' }}</span>
+                    </td>
+                    <td>
+                        <span class="status-badge" [class.active]="movie.isActive" [class.inactive]="!movie.isActive">
+                            {{ movie.isActive ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+                    <td class="actions">
+                        <button class="btn-edit" (click)="editMovie(movie.id)" title="Edit">
+                            ✏️
+                        </button>
+                        <button class="btn-delete" (click)="deleteMovie(movie)" title="Soft Delete">
+                            🗑️
+                        </button>
+                        <button class="btn-permanent-delete" (click)="permanentDeleteMovie(movie)"
+                            title="Permanent Delete">
+                            ❌
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="no-results" *ngIf="filteredMovies.length === 0">
+            <p>No movies found matching your criteria.</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,115 @@
+<app-navbar></app-navbar>
+
+<div class="confirmation-container">
+  <div class="container">
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="text-center py-5">
+      <div class="spinner-custom"></div>
+      <p class="mt-3 text-muted">Loading booking details...</p>
+    </div>
+
+    <!-- Confirmation Card -->
+    <div *ngIf="!isLoading && booking" class="confirmation-card">
+      <!-- Success Header -->
+      <div class="success-header">
+        <div class="success-icon">✓</div>
+        <h1>Booking Confirmed!</h1>
+        <p>Your tickets have been booked successfully</p>
+      </div>
+
+      <!-- Booking Details -->
+      <div class="booking-details">
+        <div class="booking-number-section">
+          <label>Booking Number</label>
+          <div class="booking-number">{{ booking.bookingNumber }}</div>
+          <small>Save this number for future reference</small>
+        </div>
+
+        <div class="row g-4 mt-3">
+          <!-- Movie Info -->
+          <div class="col-md-4">
+            <img [src]="booking.moviePosterUrl || 'https://via.placeholder.com/300x450'" 
+                 [alt]="booking.movieTitle" 
+                 class="movie-poster-confirm">
+          </div>
+
+          <div class="col-md-8">
+            <div class="info-section">
+              <h2 class="movie-title-confirm">{{ booking.movieTitle }}</h2>
+              
+              <div class="info-grid">
+                <div class="info-item">
+                  <span class="info-label">🎭 Theater</span>
+                  <span class="info-value">{{ booking.theaterName }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">📍 Location</span>
+                  <span class="info-value">{{ booking.theaterLocation }}, {{ booking.theaterCity }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">🎬 Screen</span>
+                  <span class="info-value">{{ booking.screenName }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">📅 Date</span>
+                  <span class="info-value">{{ booking.showDate | date: 'fullDate' }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">⏰ Time</span>
+                  <span class="info-value">{{ booking.showTime }}</span>
+                </div>
+                <div class="info-item">
+                  <span class="info-label">🎟️ Seats</span>
+                  <span class="info-value">{{ getSeatsString() }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Info -->
+            <div class="payment-info">
+              <h3>Payment Details</h3>
+              <div class="payment-grid">
+                <div class="payment-row">
+                  <span>Ticket Price ({{ booking.totalSeats }} seats)</span>
+                  <span>₹{{ booking.totalAmount }}</span>
+                </div>
+                <div class="payment-row total-row">
+                  <span>Total Paid</span>
+                  <span>₹{{ booking.totalAmount }}</span>
+                </div>
+                <div class="payment-status success">
+                  <span>✓ Payment Successful</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button class="btn btn-primary" routerLink="/user/bookings">
+          View My Bookings
+        </button>
+        <button class="btn btn-secondary" routerLink="/movies">
+          Book More Tickets
+        </button>
+        <button class="btn btn-outline" (click)="downloadTicket()">
+          📥 Download Ticket
+        </button>
+      </div>
+
+      <!-- Instructions -->
+      <div class="instructions">
+        <h4>Important Instructions</h4>
+        <ul>
+          <li>Please carry a valid ID proof to the theater</li>
+          <li>Arrive at least 15 minutes before the show time</li>
+          <li>Show your booking number or email confirmation at the counter</li>
+          <li>Outside food and beverages are not allowed</li>
+          <li>Cancellation is allowed up to 2 hours before the show</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

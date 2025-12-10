@@ -1,0 +1,254 @@
+.movie-detail-container {
+  min-height: 100vh;
+  background-color: #f9fafb;
+}
+
+.movie-hero {
+  background-size: cover;
+  background-position: center;
+  padding: 4rem 0;
+  position: relative;
+
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.movie-poster-large {
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  margin-bottom: 2rem;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.movie-details {
+  color: white;
+  padding: 2rem 0;
+}
+
+.movie-title-large {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  line-height: 1.2;
+}
+
+.movie-meta-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  .badge-custom {
+    background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    padding: 0.5rem 1.25rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .meta-item {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+}
+
+.movie-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(245, 158, 11, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  margin-bottom: 2rem;
+
+  .rating-stars {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f59e0b;
+  }
+
+  .rating-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+}
+
+.movie-description {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 15px;
+  margin-bottom: 2rem;
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    opacity: 0.95;
+  }
+}
+
+.movie-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  .btn-book {
+    background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4);
+    }
+  }
+
+  .btn-trailer {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: translateY(-3px);
+    }
+  }
+}
+
+.additional-info {
+  background: white;
+  padding: 4rem 0;
+}
+
+.info-card {
+  text-align: center;
+  padding: 2rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .info-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+  }
+}
+
+.error-message {
+  text-align: center;
+  padding: 5rem 2rem;
+
+  .error-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ef4444;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .movie-title-large {
+    font-size: 2rem;
+  }
+
+  .movie-hero {
+    padding: 2rem 0;
+  }
+
+  .movie-description p {
+    font-size: 1rem;
+  }
+
+  .movie-actions {
+    .btn-book,
+    .btn-trailer {
+      width: 100%;
+      padding: 0.85rem 2rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .movie-title-large {
+    font-size: 1.5rem;
+  }
+
+  .movie-meta-info {
+    font-size: 0.85rem;
+  }
+
+  .additional-info {
+    padding: 2rem 0;
+  }
+
+  .info-card {
+    padding: 1.5rem;
+
+    .info-icon {
+      font-size: 2.5rem;
+    }
+  }
+}

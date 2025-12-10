@@ -1,0 +1,104 @@
+<div class="show-form">
+    <div class="form-header">
+        <h1>{{ isEditMode ? 'Edit Show' : 'Add New Show' }}</h1>
+    </div>
+
+    <div class="loading-spinner" *ngIf="loading">
+        <div class="spinner"></div>
+        <p>Loading form data...</p>
+    </div>
+
+    <form [formGroup]="showForm" (ngSubmit)="onSubmit()" *ngIf="!loading">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="movieId">Movie <span class="required">*</span></label>
+                <select id="movieId" formControlName="movieId"
+                    [class.error]="f['movieId'].invalid && f['movieId'].touched">
+                    <option value="">Select a movie</option>
+                    <option *ngFor="let movie of movies" [value]="movie.id">
+                        {{ movie.title }} ({{ movie.language }})
+                    </option>
+                </select>
+                <span class="error-message" *ngIf="f['movieId'].invalid && f['movieId'].touched">
+                    Movie selection is required
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="theaterId">Theater <span class="required">*</span></label>
+                <select id="theaterId" formControlName="theaterId"
+                    [class.error]="f['theaterId'].invalid && f['theaterId'].touched">
+                    <option value="">Select a theater</option>
+                    <option *ngFor="let theater of theaters" [value]="theater.id">
+                        {{ theater.name }} - {{ theater.city }}
+                    </option>
+                </select>
+                <span class="error-message" *ngIf="f['theaterId'].invalid && f['theaterId'].touched">
+                    Theater selection is required
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="screenId">Screen <span class="required">*</span></label>
+                <select id="screenId" formControlName="screenId"
+                    [class.error]="f['screenId'].invalid && f['screenId'].touched" [disabled]="!f['theaterId'].value">
+                    <option value="">Select a screen</option>
+                    <option *ngFor="let screen of filteredScreens" [value]="screen.id">
+                        {{ screen.name }} ({{ screen.screenType }})
+                    </option>
+                </select>
+                <span class="error-message" *ngIf="f['screenId'].invalid && f['screenId'].touched">
+                    Screen selection is required
+                </span>
+                <small *ngIf="!f['theaterId'].value" class="help-text">
+                    Please select a theater first
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="showDate">Show Date <span class="required">*</span></label>
+                <input type="date" id="showDate" formControlName="showDate"
+                    [class.error]="f['showDate'].invalid && f['showDate'].touched" />
+                <span class="error-message" *ngIf="f['showDate'].invalid && f['showDate'].touched">
+                    Show date is required
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="showTime">Show Time <span class="required">*</span></label>
+                <input type="time" id="showTime" formControlName="showTime"
+                    [class.error]="f['showTime'].invalid && f['showTime'].touched" />
+                <span class="error-message" *ngIf="f['showTime'].invalid && f['showTime'].touched">
+                    Show time is required
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="basePrice">Base Price (₹) <span class="required">*</span></label>
+                <input type="number" id="basePrice" formControlName="basePrice" step="0.01" min="0"
+                    placeholder="e.g., 250" [class.error]="f['basePrice'].invalid && f['basePrice'].touched" />
+                <span class="error-message" *ngIf="f['basePrice'].invalid && f['basePrice'].touched">
+                    Base price is required and must be positive
+                </span>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" formControlName="isActive" />
+                    <span>Active</span>
+                </label>
+                <small>Inactive shows won't be visible to users</small>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-cancel" (click)="cancel()" [disabled]="submitting">
+                Cancel
+            </button>
+            <button type="submit" class="btn-submit" [disabled]="submitting">
+                <span *ngIf="!submitting">{{ isEditMode ? 'Update Show' : 'Create Show' }}</span>
+                <span *ngIf="submitting">Saving...</span>
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,179 @@
+<app-navbar></app-navbar>
+
+<div class="movie-detail-container">
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3">Loading movie details...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="!isLoading && error" class="error-container">
+    <div class="error-icon">❌</div>
+    <h3>Movie Not Found</h3>
+    <p>{{ error }}</p>
+    <a routerLink="/movies" class="btn btn-primary">Back to Movies</a>
+  </div>
+
+  <!-- Movie Details -->
+  <div *ngIf="!isLoading && !error && movie" class="movie-content">
+    <!-- Hero Section with Backdrop -->
+    <div class="movie-hero" [style.background-image]="'url(' + (movie.posterUrl || '') + ')'">
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="movie-poster-large">
+              <img 
+                [src]="movie.posterUrl || 'assets/images/default-poster.jpg'" 
+                [alt]="movie.title"
+                (error)="onImageError($event)">
+            </div>
+          </div>
+          <div class="col-md-8">
+            <div class="movie-header">
+              <h1 class="movie-title">{{ movie.title }}</h1>
+              <div class="movie-meta-row">
+                <span class="meta-item">{{ movie.genre }}</span>
+                <span class="meta-separator">•</span>
+                <span class="meta-item">⏱ {{ movie.formattedDuration }}</span>
+                <span class="meta-separator">•</span>
+                <span class="meta-item">📅 {{ movie.releaseDate | date: 'MMM d, yyyy' }}</span>
+                <span class="meta-separator">•</span>
+                <span class="meta-item">🗣️ {{ movie.language }}</span>
+              </div>
+              <div class="movie-rating" *ngIf="movie.rating">
+                <span class="rating-star">⭐</span>
+                <span class="rating-value">{{ movie.rating }}/10</span>
+                <span class="rating-label">IMDb Rating</span>
+              </div>
+            </div>
+
+            <div class="movie-description">
+              <h3>Synopsis</h3>
+              <p>{{ movie.description || 'No description available for this movie.' }}</p>
+            </div>
+
+            <div class="movie-actions">
+              <button *ngIf="movie.trailerUrl" class="btn btn-trailer" (click)="watchTrailer()">
+                ▶️ Watch Trailer
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Show Times Section -->
+    <div class="container shows-section">
+      <h2 class="section-title">🎟️ Available Shows</h2>
+
+      <!-- Loading Shows -->
+      <div *ngIf="isLoadingShows" class="text-center py-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading shows...</span>
+        </div>
+        <p class="mt-2">Loading available shows...</p>
+      </div>
+
+      <!-- No Shows Available -->
+      <div *ngIf="!isLoadingShows && shows.length === 0" class="no-shows">
+        <div class="no-shows-icon">🎬</div>
+        <h3>No Shows Available</h3>
+        <p>Currently there are no shows scheduled for this movie.</p>
+        <p class="text-muted">Please check back later or browse other movies.</p>
+        <a routerLink="/movies" class="btn btn-primary mt-3">Browse Movies</a>
+      </div>
+
+      <!-- Shows List -->
+      <div *ngIf="!isLoadingShows && shows.length > 0" class="shows-list">
+        <div *ngFor="let show of shows" class="show-card">
+          <div class="row g-0">
+            <div class="col-md-8">
+              <div class="show-details">
+                <h4 class="theater-name">{{ show.theaterName }}</h4>
+                <p class="theater-location">📍 {{ show.theaterLocation }}, {{ show.theaterCity }}</p>
+                <div class="show-info">
+                  <span class="info-badge">
+                    <span class="icon">🎬</span>
+                    <span>{{ show.screenName }}</span>
+                  </span>
+                  <span class="info-badge">
+                    <span class="icon">📅</span>
+                    <span>{{ show.showDate | date: 'EEE, MMM d, yyyy' }}</span>
+                  </span>
+                  <span class="info-badge">
+                    <span class="icon">🕐</span>
+                    <span>{{ show.showTime }}</span>
+                  </span>
+                </div>
+                <div class="seat-info">
+                  <span class="available-seats" *ngIf="show.availableSeats > 0">
+                    ✅ {{ show.availableSeats }} seats available
+                  </span>
+                  <span class="sold-out" *ngIf="show.availableSeats === 0">
+                    ❌ SOLD OUT
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="show-booking">
+                <div class="price-section">
+                  <p class="price-label">Starting from</p>
+                  <h3 class="price">₹{{ show.basePrice }}</h3>
+                </div>
+                <button 
+                  class="btn btn-book" 
+                  [disabled]="show.availableSeats === 0"
+                  (click)="bookShow(show.id)">
+                  <span *ngIf="show.availableSeats > 0">🎟️ Book Tickets</span>
+                  <span *ngIf="show.availableSeats === 0">Sold Out</span>
+                </button>
+                <p class="login-hint" *ngIf="!isLoggedIn">
+                  <a routerLink="/auth/login">Login</a> to book tickets
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="container movie-info-grid">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="info-card">
+            <div class="info-icon">🎬</div>
+            <div class="info-label">Genre</div>
+            <div class="info-value">{{ movie.genre }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info-card">
+            <div class="info-icon">⏱️</div>
+            <div class="info-label">Duration</div>
+            <div class="info-value">{{ movie.formattedDuration }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info-card">
+            <div class="info-icon">🗣️</div>
+            <div class="info-label">Language</div>
+            <div class="info-value">{{ movie.language }}</div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="info-card">
+            <div class="info-icon">📅</div>
+            <div class="info-label">Release Date</div>
+            <div class="info-value">{{ movie.releaseDate | date: 'MMM d, yyyy' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

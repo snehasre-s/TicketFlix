@@ -1,0 +1,102 @@
+<app-navbar></app-navbar>
+
+<div class="show-list-container">
+  <!-- Movie Header -->
+  <div class="movie-header" *ngIf="movie"
+    [style.background-image]="'linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.3) 100%), url(' + (movie.posterUrl || '') + ')'">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-3">
+          <img [src]="movie.posterUrl || 'https://via.placeholder.com/300x450/6366f1/ffffff?text=No+Poster'"
+            [alt]="movie.title" class="movie-poster-small" (error)="onImageError($event)">
+        </div>
+        <div class="col-md-9">
+          <h1 class="movie-title">{{ movie.title }}</h1>
+          <div class="movie-meta">
+            <span class="badge-genre">{{ movie.genre }}</span>
+            <span class="meta-text">⏱ {{ movie.formattedDuration }}</span>
+            <span class="meta-text">🗣️ {{ movie.language }}</span>
+            <span class="meta-text" *ngIf="movie.rating">⭐ {{ movie.rating }}/10</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Date and City Selection -->
+  <div class="filters-section">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="filter-label">Select City</label>
+          <select class="form-select" [(ngModel)]="selectedCity" (change)="onCityChange()">
+            <option value="">All Cities</option>
+            <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="filter-label">Select Date</label>
+          <div class="date-selector">
+            <button *ngFor="let date of availableDates" class="date-btn" [class.active]="date.value === selectedDate"
+              (click)="selectDate(date.value)">
+              <div class="date-day">{{ date.day }}</div>
+              <div class="date-date">{{ date.dateStr }}</div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="container" *ngIf="isLoading">
+    <div class="text-center py-5">
+      <div class="spinner-custom"></div>
+      <p class="mt-3 text-muted">Loading shows...</p>
+    </div>
+  </div>
+
+  <!-- Shows List -->
+  <div class="container shows-container" *ngIf="!isLoading">
+    <div *ngIf="groupedShows.length > 0">
+      <div *ngFor="let theaterGroup of groupedShows" class="theater-group">
+        <div class="theater-header">
+          <h3 class="theater-name">🎭 {{ theaterGroup.theaterName }}</h3>
+          <p class="theater-location">📍 {{ theaterGroup.theaterLocation }}, {{ theaterGroup.theaterCity }}</p>
+        </div>
+
+        <div class="shows-grid">
+          <div *ngFor="let show of theaterGroup.shows" class="show-card">
+            <div class="show-time">{{ show.showTime | date: 'shortTime' }}</div>
+            <div class="show-details">
+              <div class="screen-info">{{ show.screenName }}</div>
+              <div class="screen-type">{{ show.screenType }}</div>
+            </div>
+            <div class="show-footer">
+              <div class="show-price">₹{{ show.basePrice }}</div>
+              <div class="seats-available" [class.low]="show.availableSeats < 20">
+                {{ show.availableSeats }} seats
+              </div>
+            </div>
+            <button class="btn btn-book-show" [disabled]="!show.isBookable || show.availableSeats === 0"
+              (click)="selectShow(show)">
+              <span *ngIf="show.availableSeats > 0 && show.isBookable">Book Now</span>
+              <span *ngIf="show.availableSeats === 0">Sold Out</span>
+              <span *ngIf="!show.isBookable && show.availableSeats > 0">Not Available</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Shows -->
+    <div class="no-shows" *ngIf="groupedShows.length === 0">
+      <div class="no-shows-icon">🎬</div>
+      <h3>No Shows Available</h3>
+      <p>There are no shows for this movie on the selected date.</p>
+      <button class="btn btn-primary" (click)="selectDate(availableDates[0].value)">
+        Try Another Date
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+<app-navbar></app-navbar>
+
+<div class="movie-list-container">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">🎬 Discover Amazing Movies</h1>
+      <p class="hero-subtitle">Book your favorite movies in just a few clicks</p>
+    </div>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="filter-section">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-5">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input 
+              type="text" 
+              class="form-control search-input" 
+              placeholder="Search movies by title..."
+              [(ngModel)]="filters.title"
+              (input)="onFilterChange()">
+          </div>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select filter-select" [(ngModel)]="filters.genre" (change)="onFilterChange()">
+            <option value="">All Genres</option>
+            <option *ngFor="let genre of genres" [value]="genre">{{ genre }}</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select filter-select" [(ngModel)]="filters.language" (change)="onFilterChange()">
+            <option value="">All Languages</option>
+            <option *ngFor="let language of languages" [value]="language">{{ language }}</option>
+          </select>
+        </div>
+        <div class="col-md-1">
+          <button class="btn btn-secondary w-100" (click)="clearFilters()" *ngIf="hasActiveFilters()">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs mt-4">
+        <button 
+          class="filter-tab" 
+          [class.active]="activeTab === 'all'"
+          (click)="setActiveTab('all')">
+          All Movies
+        </button>
+        <button 
+          class="filter-tab" 
+          [class.active]="activeTab === 'now-showing'"
+          (click)="setActiveTab('now-showing')">
+          Now Showing
+        </button>
+        <button 
+          class="filter-tab" 
+          [class.active]="activeTab === 'upcoming'"
+          (click)="setActiveTab('upcoming')">
+          Coming Soon
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="container" *ngIf="isLoading">
+    <div class="text-center py-5">
+      <div class="spinner-custom"></div>
+      <p class="mt-3 text-muted">Loading movies...</p>
+    </div>
+  </div>
+
+  <!-- Movies Grid -->
+  <div class="container movies-section" *ngIf="!isLoading">
+    <div class="row g-4" *ngIf="filteredMovies.length > 0">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3" *ngFor="let movie of filteredMovies">
+        <div class="movie-card" (click)="viewMovieDetails(movie.id)">
+          <div class="movie-poster">
+            <img 
+              [src]="movie.posterUrl || 'assets/images/default-poster.jpg'" 
+              [alt]="movie.title"
+              (error)="onImageError($event)">
+            <div class="movie-overlay">
+              <button class="btn btn-play">▶ View Details</button>
+            </div>
+          </div>
+          <div class="movie-info">
+            <h3 class="movie-title">{{ movie.title }}</h3>
+            <div class="movie-meta">
+              <span class="movie-genre">{{ movie.genre }}</span>
+              <span class="movie-duration">⏱ {{ movie.formattedDuration }}</span>
+            </div>
+            <div class="movie-footer">
+              <div class="movie-rating" *ngIf="movie.rating">
+                ⭐ {{ movie.rating }}
+              </div>
+              <div class="movie-language">{{ movie.language }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Results -->
+    <div class="no-results" *ngIf="filteredMovies.length === 0">
+      <div class="no-results-icon">🎬</div>
+      <h3>No movies found</h3>
+      <p>Try adjusting your filters or search criteria</p>
+      <button class="btn btn-primary" (click)="clearFilters()">Clear Filters</button>
+    </div>
+  </div>
+</div>
